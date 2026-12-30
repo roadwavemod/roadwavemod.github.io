@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://roadwavemod.github.io/">
 <title>Roadwave Advanced for BeamNG.drive: your PC's audio and internet radio in the car</title>
-<meta name="description" content="An add-on for Roadwave, the free in-car music mod for BeamNG.drive. Play anything your PC is playing through the car, in 3D. Internet radio, a tone that matches the car, three looks for the in-car player and a playlist builder. $6 one-time, no subscription.">
+<meta name="description" content="An add-on for Roadwave, the free in-car music mod for BeamNG.drive. Play music from your PC through the car, in 3D. Internet radio, a tone that matches the car, three looks for the in-car player and a playlist builder. $6 one-time, no subscription.">
 <meta property="og:title" content="Roadwave Advanced for BeamNG.drive">
 <meta property="og:description" content="Your PC's audio and internet radio, playing out of the car in BeamNG.drive, in 3D. Three looks for the in-car player and a playlist builder too. $6 one-time.">
 <meta property="og:type" content="website">
@@ -162,126 +162,180 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
 .path span{border:1px solid var(--line);background:var(--bg2);border-radius:6px;padding:7px 13px;color:var(--fg)}
 .path span.mid{border-color:var(--accent-dim);color:var(--accent)}
 .path i{color:#4d5f57;font-style:normal}
+/* 30.12.2026: short sections, detail behind <details>, videos load on click */
+:root{--max:1080px;--gold:#e8b95c}
+section,header,[id]{scroll-margin-top:64px}
+.gold{color:var(--gold)}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;z-index:70;left:12px;top:12px;background:var(--accent);color:#06170e;padding:8px 14px;border-radius:8px}
+.nav{position:sticky;top:0;z-index:60;background:rgba(10,15,13,.96);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:9px 22px;display:flex;align-items:center;gap:26px;overflow-x:auto;scrollbar-width:none}
+.nav a{font-family:var(--display);font-weight:500;font-size:15px;color:var(--fg);text-decoration:none;white-space:nowrap;padding:6px 0}
+.nav a:hover{color:var(--accent)}
+.nav .nav-name{font-weight:700;color:var(--accent);margin-right:auto}
+.nav .nav-buy{color:#06170e;font-weight:700;padding:7px 18px}
+.nav .nav-buy:hover{color:#06170e}
+.hero{padding:54px 0 48px}
+.hero-grid{max-width:var(--max);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:none;align-items:center;gap:26px 44px}
+.h1-name{display:block;font-size:17px;letter-spacing:0;font-weight:600;color:var(--accent);margin-bottom:14px}
+.cta-row .btn{padding:14px 22px}
+.price{margin-bottom:0}
+section{padding:52px 0}
+.sub{margin-bottom:24px}
+figure{margin:0}
+.vid{position:relative;display:block;cursor:pointer}
+.vid img{width:100%}
+.vid .play{position:absolute;left:50%;top:50%;width:74px;height:52px;margin:-26px 0 0 -37px;border-radius:13px;background:#e02020;transition:background .12s ease}
+.vid:hover .play{background:#ff3030}
+.vid .play::after{content:"";position:absolute;left:29px;top:15px;border-left:20px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vid .len{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.82);color:#fff;font-size:13.5px;font-weight:600;line-height:1;padding:5px 7px;border-radius:5px}
+.vid-box iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px}
+figcaption,.feature figcaption{color:var(--dim);font-size:14.5px;margin-top:9px}
+figcaption a{display:inline;cursor:pointer}
+.cmp{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th[scope=row]{text-align:left;font-weight:400;padding-left:0}
+.cmp thead th{font-family:var(--display);font-weight:700}
+.cmp td{width:20%}
+.cmp .yes{color:var(--accent);font-weight:700}.cmp .no{color:var(--dim)}
+.cmp .cost>*{font-weight:700;border-bottom:none}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;align-items:start}
+.feature,.feature:last-child{margin:0}
+.feature figure{margin:0 0 14px}
+.feature>figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.feature p{margin-bottom:.6em}
+.lead-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.lead-feature>figure{margin:0}
+.lead-feature h3{font-size:25px}
+.lead-feature p{font-size:17px}
+.lead-feature details p{font-size:16px}
+details{border-bottom:none;padding:4px 0}
+details summary{padding:5px 0;color:var(--accent)}
+details[open] summary::before{content:"\2212  "}
+details figure,.feature details figure{margin:16px 0}
+#faq details{border-bottom:1px solid var(--line);padding:10px 0}
+#faq summary{color:var(--fg)}
+#faq details ol{color:var(--dim)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+.card{padding:17px 18px}.card p b{color:var(--fg)}
+.note{border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.note details p{margin-top:12px}
+.after{color:var(--dim);margin:20px 0 0}
+.buy-final .price{margin:0 auto 20px}
+.mid{max-width:560px;margin:0 auto}.mid p{margin-left:auto;margin-right:auto}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px;align-items:center;margin-bottom:30px}
+.split.top{align-items:start}
+.split:last-child{margin-bottom:0}
+.more{margin-top:18px}.more .cards{margin-top:12px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px;align-items:start}
+.steps{margin:0;padding-left:22px;color:var(--dim)}
+.steps li{padding:5px 0;max-width:72ch}.steps b{color:var(--fg)}
+.steps li::marker{color:var(--accent);font-weight:700}
+.setup-pc{border-top:1px solid var(--line);padding-top:30px}
+.setup-pc details p{color:var(--dim)}.setup-pc details b{color:var(--fg)}
+.fb{margin:0;max-width:none}
+.fb input,.fb select,.fb textarea{border-color:#4d6158}
+.end-buy{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px;font-size:16px;color:var(--fg)}
+.end-buy p{margin:0}
+footer .btn{color:#06170e}
+footer{color:var(--dim)}
+.follow-row{margin-bottom:22px}
+@media(max-width:860px){
+  .fb-float{display:none}
+  .wide{display:none}
+  .nav-in{padding:8px 14px;gap:11px;justify-content:space-between}
+  .nav a{font-size:13.5px;padding:8px 0}
+  .nav .nav-name{display:none}
+  .nav .nav-buy{padding:6px 12px}
+  .hero{padding:30px 0 34px}
+  .hero-grid,.split,.lead-feature{grid-template-columns:minmax(0,1fr)}
+  .lead-feature{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){
+  section{padding:38px 0}
+  .features,.cards,.cards.two,.shots{grid-template-columns:minmax(0,1fr)}
+  .cards{gap:0}.card{padding:11px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+  .card h3{margin-bottom:.2em}
+  .features{gap:26px}
+  .sub{margin-bottom:16px}
+  .fb textarea{min-height:100px}
+  .cmp th,.cmp td{padding:7px 4px;font-size:14.5px;line-height:1.4}
+  .cta-row .btn{width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-head">
-      <p class="game-pill">Mod for BeamNG.drive</p>
-      <h1>Play anything your PC is playing through your car in BeamNG.drive.</h1>
-    </div>
-    <figure class="hero-shot">
-      <img src="img/hero-card.webp" alt="Roadwave Advanced, a mod for BeamNG.drive: anything your PC plays, in the car. Spotify, YouTube, VLC or any browser tab, internet radio and three looks for the player, in 3D in every car. The in-car player on the dash shows a track From this PC, live" width="1600" height="900">
-    </figure>
-    <div class="hero-body">
-      <p class="lead">Press play in a browser, a music player, a livestream. Press <b>This PC</b> in the game,
-        and the sound comes out of the car instead of your speakers, in 3D, fading and muffling with distance.
-        <b>Your music on the car's own screen, a reversing camera, internet radio, a tone that matches the car, three looks for the in-car player and a playlist builder come with it.</b></p>
-      <div class="cta-row">
-        <a class="btn" href="buy.html">Get Roadwave Advanced, from $6</a>
-        <a class="btn ghost" href="#what">See what it does</a>
-        <a class="btn ghost" href="#feedback">Send feedback</a>
-      </div>
-      <p class="price"><b>From $6, once.</b> No subscription, no licence key, no activation. Windows only.
-        Also on <a href="buy-patreon.html">Patreon</a>, same file.</p>
-      <ul class="trust">
-        <li>The free mod: <b>48,000+ downloads</b> on the BeamNG repository</li>
-        <li>New versions most weeks, many of them asked for on the forum</li>
-      </ul>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="nav-name" href="#top">Roadwave</a>
+    <a href="#what">Features</a><a href="#free">Free<span class="wide"> mod</span></a><a href="#setup">Setup</a><a href="#faq">FAQ</a><a href="#feedback">Feedback</a>
+    <a class="btn nav-buy" href="#buy">Buy</a>
   </div>
-  <div class="wrap" style="max-width:1180px">
-    <div class="requires" style="max-width:none">
-      <b>An add-on for Roadwave, the free in-car music mod for BeamNG.drive.</b> The free mod is complete
-      on its own and stays that way; Advanced changes nothing about it.
-      <a href="https://www.beamng.com/resources/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.39115/">Get the free mod first</a>. <a href="#setup">Setup takes a minute</a>.
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span class="h1-name">Roadwave <span class="gold">Advanced</span> for BeamNG.drive</span>
+        Play music from your PC through your car.</h1>
+      <p class="lead">Spotify, YouTube, VLC and more, plus internet radio, in 3D from the car itself.</p>
+      <div class="cta-row">
+        <a class="btn" href="buy.html">Get Advanced, from $6</a>
+        <a class="btn ghost" href="https://www.beamng.com/resources/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.39115/">Get the free mod</a>
+      </div>
+      <p class="price"><b>One-time purchase.</b> Windows only. Needs the free Roadwave mod.
+        Also on <a href="buy-patreon.html">Patreon</a>, same file.<br>PC audio works best with <a href="#before">two audio outputs</a>.</p>
     </div>
+    <figure class="vid-box">
+      <a class="vid" href="https://youtu.be/TZyBL1TicGg" data-yt="TZyBL1TicGg" data-title="Roadwave Advanced in the game" aria-label="Play video: Roadwave Advanced in the game, 7:40">
+        <img src="img/video-advanced.webp" alt="Roadwave Advanced in the game" width="960" height="540"><span class="play" aria-hidden="true"></span><span class="len">7:40</span></a>
+      <figcaption>Roadwave Advanced in the game. <a href="https://youtu.be/TZyBL1TicGg" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+    </figure>
   </div>
 </header>
 
-<!-- VIDEO GOES HERE once the desktop-audio clip exists. Section markup ready:
-<section class="plain"><div class="wrap">
-  <div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;border:1px solid var(--line)">
-    <iframe style="position:absolute;inset:0;width:100%;height:100%;border:0"
-      src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Roadwave Advanced"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<section id="compare">
+  <div class="wrap">
+    <h2>Free or Advanced?</h2>
+    <p class="sub">Roadwave is a free music mod, complete on its own. Advanced is an optional add-on for it.</p>
+    <table class="cmp">
+      <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="gold">Advanced</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Your own music files as playlists</th><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">3D sound that comes from the car</th><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">In-car player in every car, modded ones too</th><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Playlist wheel, bass, balance and parking sensor</th><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Spotify, YouTube and other PC audio</th><td class="no"><span aria-hidden="true">&ndash;</span><span class="sr">No</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Internet radio</th><td class="no"><span aria-hidden="true">&ndash;</span><span class="sr">No</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Music on the car's navigation screen</th><td class="no"><span aria-hidden="true">&ndash;</span><span class="sr">No</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Reversing camera</th><td class="no"><span aria-hidden="true">&ndash;</span><span class="sr">No</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Playlist builder</th><td class="no"><span aria-hidden="true">&ndash;</span><span class="sr">No</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Car tone, tunnel echo and Bass shake</th><td class="no"><span aria-hidden="true">&ndash;</span><span class="sr">No</span></td><td class="yes"><span aria-hidden="true">&#10003;</span><span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">In-car player looks</th><td>1</td><td>3</td></tr>
+        <tr class="cost"><th scope="row">Price</th><td>$0</td><td>From $6, once</td></tr>
+      </tbody>
+    </table>
   </div>
-</div></section>
--->
+</section>
 
 <section id="what">
   <div class="wrap">
-    <h2>Nine things it adds to the free BeamNG.drive mod</h2>
-    <p class="sub">One installer, two small Windows programs, and they work with the Roadwave mod you already have in the game.
-      <span style="color:#75808e">Tap or click any screenshot to open it full size.</span></p>
-
-    <div class="feature">
-      <span class="tag">Bass shake (beta)</span>
-      <h3>Feel the bass in the car</h3>
-      <p><b>Camera</b> shakes your view in the driver's seat, <b>Body</b> makes the whole car buzz so you
-        see it from outside too. It follows the bass you actually hear: louder music, more Bass and a closed
-        cabin shake more, and an open door lets the pressure out. Both sliders start at off. It is a beta,
-        so tell me how it feels in your car in <a href="#feedback">the feedback box</a>: which car, where
-        you set Camera and Body, and whether it was too weak, right or too strong.</p>
+    <h2>What Advanced adds</h2>
+    <p class="sub">Click any picture to open it full size.</p>
+    <div class="features">
+    <article class="feature lead-feature">
       <figure>
-        <a href="img/bass-shake.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/bass-shake.webp" alt="The Bass shake row in the Roadwave gear panel, with a Camera slider and a Body slider" loading="lazy" width="806" height="410"></a>
-        <figcaption>Two sliders in the gear panel: Camera for your view, Body for the car.</figcaption>
+        <a href="img/pc-spotify.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/pc-spotify.webp" alt="Inside a car: the Radio tab listing Desktop audio from Chrome and Spotify, the Spotify window playing, and the in-car screen naming the same track From this PC" loading="lazy"></a>
+        
       </figure>
-    </div>
-
-    <div class="feature">
-      <span class="tag">Car screen</span>
-      <h3>Your music on the car's own screen</h3>
-      <p>In any car with a navigation screen, and with the suction-mount GPS, the screen shows the cover,
-        the title, the artist and a progress bar, in a colour taken from the cover. <b>Previous, play/pause
-        and next sit on the screen</b> and click like the car's other cabin buttons; a click on the bar
-        jumps through the song. <b>Full screen</b> covers the map with a big cover and your playlist's
-        name, with arrows to change playlist. Mod cars with a navigation screen show it too.</p>
-      <figure>
-        <a href="img/car-screen.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/car-screen.webp" alt="The navigation screen of an ETK 800 showing the song's cover, title, artist and a progress bar, with previous, play and next buttons" loading="lazy" width="1600" height="900"></a>
-        <figcaption>The car's own screen, playing your music, with buttons you click in the cabin.</figcaption>
-      </figure>
-      <figure>
-        <a href="img/car-screen-full.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/car-screen-full.webp" alt="The same screen in full screen: a big cover, the playlist name and arrows to change playlist" loading="lazy" width="1600" height="900"></a>
-        <figcaption>Full screen: a big cover and your playlist's name, with arrows to change playlist.</figcaption>
-      </figure>
-    </div>
-
-    <div class="feature">
-      <span class="tag">Reversing camera</span>
-      <h3>A reversing camera on the same screen</h3>
-      <p>Put the car in reverse and the screen shows the view behind you, mirrored as a real one is, with
-        <b>guide lines that bend as you steer</b>. It fades away once you drive forward. A car with no
-        screen of its own shows it in the in-car player instead.</p>
-      <figure>
-        <a href="img/reversing-camera.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/reversing-camera.webp" alt="The navigation screen showing the road behind the car with green, yellow and red guide lines" loading="lazy" width="1140" height="560"></a>
-        <figcaption>In reverse, the screen turns into a camera with guide lines.</figcaption>
-      </figure>
-    </div>
-
-    <div class="feature">
-      <span class="tag">Playlist wheel</span>
-      <h3>Your stations and This PC on the playlist wheel</h3>
-      <p>Hold <b>Shift + T</b> on the keyboard, or <b>LB + D-pad left</b> on a pad, and your playlists,
-        your favourite internet stations and This PC sit in a ring round the screen. Point at one with the
-        mouse or the right stick, or step round with the mouse wheel, then let go of the key to switch; a
-        click, Enter or A switches too.</p>
-      <p>With a lot to show it becomes two rings, playlists inside and stations outside: <b>Y</b>, or moving
-        the mouse further out, goes from one to the other. Tap the key instead of holding it and the wheel
-        stays up until you press it again. Time nearly stops while it is up, so you can switch mid-corner.</p>
-      <p style="color:var(--dim)">The wheel itself is in the free mod with your playlists. The stations and
-        This PC on it need Roadwave Link running.</p>
-      <figure>
-        <a href="img/wheel-this-pc.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/wheel-this-pc.webp" alt="The playlist wheel behind a truck: internet stations and Desktop audio from Spotify on one side of the ring, playlist covers on the other, with This PC playing now in the middle" loading="lazy" width="1600" height="1200"></a>
-        <figcaption>Stations and This PC on the left, your playlists on the right, Off at the top.</figcaption>
-      </figure>
-    </div>
-
-    <div class="feature">
-      <span class="tag">Desktop audio</span>
+      <div class="feature-text">
       <h3>Your PC's own sound, in the car</h3>
+      <p>Press <b>This PC</b> in the game and pick Spotify, your browser or VLC. The sound moves into the car in 3D, and the car's own buttons change the track in programs that support it.</p>
+      <details><summary>More about it</summary>
       <p>Press <b>This PC</b> in the game's Radio tab and pick the program you are listening to.
         Its sound moves into the car: 3D, muffled from outside, fading as you walk away, exactly like a
         station or a track. It is live: the audio passes through to the game as it plays, and nothing is
@@ -290,43 +344,23 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
         inside the car. <b>The car's own next, previous and play buttons</b> move the program on your PC as
         well, with nothing new to bind. <a href="#this-pc">How to set it up</a>.</p>
       <div class="path" aria-label="Signal path: your program, through Roadwave Link, out of the car">
-        <span>Chrome · Spotify · VLC · anything</span><i>→</i><span class="mid">Roadwave Link</span><i>→</i><span>out of the car, in 3D</span>
+        <span>Chrome · Spotify · VLC · and more</span><i>→</i><span class="mid">Roadwave Link</span><i>→</i><span>out of the car, in 3D</span>
       </div>
-      <figure>
-        <a href="img/pc-spotify.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/pc-spotify.webp" alt="Inside a car: the Radio tab listing Desktop audio from Chrome and Spotify, the Spotify window playing, and the in-car screen naming the same track From this PC" loading="lazy"></a>
-        <figcaption>Spotify on the PC, and the same track playing out of the car. The row is named after what is playing.</figcaption>
-      </figure>
       <figure>
         <a href="img/pc-youtube-music.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/pc-youtube-music.webp" alt="YouTube Music playing in Chrome on the PC while the in-car screen names the track and plays it from the car" loading="lazy"></a>
         <figcaption>Not only Spotify. A browser tab comes through the car the same way, and it can sit behind the game the whole time.</figcaption>
       </figure>
-    </div>
-
-    <div class="feature">
-      <span class="tag">Player looks</span>
-      <h3>Three looks for the in-car player</h3>
-      <p>Open the gear panel, and the Player row has <b>Style</b>. Glass is the free mod's look,
-        <b>Glass + spectrum</b> adds a spectrum analyser under the artist, and <b>Classic</b> is an
-        early-2000s head unit: amber title, cyan controls and a full-width analyser whose peaks hang for a
-        moment before they fall. All three come in 1-DIN and 2-DIN, chosen per car.</p>
-      <p><b>Corners</b> sets how round the player is, and <b>Bezel</b> the edge around the glass, from Full
-        with the Roadwave name on the chin to None for glass from edge to edge. The spectrum is read from
-        the same sound you hear: your playlists, the radio and This PC.</p>
-      <p style="color:var(--dim)">The looks need Roadwave Link running. Close it and the player goes back
-        to the free look until Link is back, with nothing you chose lost.</p>
+      </details></div>
+    </article>
+    <article class="feature">
       <figure>
-        <a href="img/looks-classic.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/looks-classic.webp" alt="The Classic look on the in-car player: an amber station name, a full-width spectrum analyser and cyan controls, with the radio browser open above" loading="lazy" width="1600" height="791"></a>
-        <figcaption>Classic, 2-DIN, on an internet station.</figcaption>
+        <a href="img/truck-sim-stations.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/truck-sim-stations.webp" alt="The Radio tab listing stations read out of a truck sim install, with the in-car screen naming the station and marking it live" loading="lazy"></a>
+        
       </figure>
-      <figure>
-        <a href="img/looks-glass-1din.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/looks-glass-1din.webp" alt="Glass with spectrum as a slim 1-DIN unit in the dash slot of a pickup, playing an internet station" loading="lazy" width="1600" height="878"></a>
-        <figcaption>Glass + spectrum as a slim 1-DIN unit, in the slot where the car's own radio would sit.</figcaption>
-      </figure>
-    </div>
-
-    <div class="feature">
-      <span class="tag">Internet radio</span>
-      <h3>Real stations, in the cabin</h3>
+      <div class="feature-text">
+      <h3>Internet radio</h3>
+      <p>Real stations with their logos on the in-car screen. Search by name, tag or country, save favourites and add your own.</p>
+      <details><summary>More about it</summary>
       <p>Search by name or tag, filter by country, star the ones you keep coming back to. Station logos
         appear on the in-car screen, and <b>the list opens on the country of the map you are driving</b>.
         <b>Add stations of your own</b> in the Jukebox, a local broadcaster or a stream address you already
@@ -336,15 +370,71 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
         <a href="img/own-stations.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/own-stations.webp" alt="The Radio tab with two stations added in the Jukebox at the top of the list, each marked Yours" loading="lazy"></a>
         <figcaption>Two stations added in the Jukebox, at the top of the list and marked <b>Yours</b>.</figcaption>
       </figure>
+      </details></div>
+    </article>
+    <article class="feature">
       <figure>
-        <a href="img/truck-sim-stations.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/truck-sim-stations.webp" alt="The Radio tab listing stations read out of a truck sim install, with the in-car screen naming the station and marking it live" loading="lazy"></a>
-        <figcaption>Stations read out of your own truck sim install. The in-car screen names the station and says it is live.</figcaption>
+        <a href="img/car-screen.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/car-screen.webp" alt="The navigation screen of an ETK 800 showing the song's cover, title, artist and a progress bar, with previous, play and next buttons" loading="lazy" width="1600" height="900"></a>
+        
       </figure>
-    </div>
-
-    <div class="feature">
-      <span class="tag">Car tone</span>
+      <div class="feature-text">
+      <h3>Your music on the car's own screen</h3>
+      <p>Cover, title and progress on the navigation screen, with buttons you click in the cabin.</p>
+      <details><summary>More about it</summary>
+      <p>In any car with a navigation screen, and with the suction-mount GPS, the screen shows the cover,
+        the title, the artist and a progress bar, in a colour taken from the cover. <b>Previous, play/pause
+        and next sit on the screen</b> and click like the car's other cabin buttons; a click on the bar
+        jumps through the song. <b>Full screen</b> covers the map with a big cover and your playlist's
+        name, with arrows to change playlist. Mod cars with a navigation screen show it too.</p>
+      <figure>
+        <a href="img/car-screen-full.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/car-screen-full.webp" alt="The same screen in full screen: a big cover, the playlist name and arrows to change playlist" loading="lazy" width="1600" height="900"></a>
+        <figcaption>Full screen: a big cover and your playlist's name, with arrows to change playlist.</figcaption>
+      </figure>
+      </details></div>
+    </article>
+    <article class="feature">
+      <figure>
+        <a href="img/reversing-camera.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/reversing-camera.webp" alt="The navigation screen showing the road behind the car with green, yellow and red guide lines" loading="lazy" width="1140" height="560"></a>
+        
+      </figure>
+      <div class="feature-text">
+      <h3>A reversing camera</h3>
+      <p>Put the car in reverse and the screen shows the view behind you, with guide lines that bend as you steer.</p>
+      <details><summary>More about it</summary>
+      <p>Put the car in reverse and the screen shows the view behind you, mirrored as a real one is, with
+        <b>guide lines that bend as you steer</b>. It fades away once you drive forward. A car with no
+        screen of its own shows it in the in-car player instead.</p>
+      
+      </details></div>
+    </article>
+    <article class="feature">
+      <figure>
+        <a href="img/folder-playlists.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/folder-playlists.webp" alt="The in-game browser with playlists that come straight from folders on the PC, marked as your folders" loading="lazy"></a>
+        
+      </figure>
+      <div class="feature-text">
+      <h3>Roadwave Jukebox, a playlist builder</h3>
+      <p>Paste a Spotify or YouTube link, type song names or drop in your own files, and it builds a playlist folder for the game.</p>
+      <details><summary>More about it</summary>
+      <p>Paste a Spotify or YouTube link, or just type artist and song names, and it builds a playlist
+        folder the mod reads. <b>Your own music folders are searched first</b>: anything you already own
+        is copied, never downloaded. Everything else is matched by running time, because a cover version
+        or a live cut shares a title but not a length.</p>
+      <p><b>Or drop your own music onto it.</b> Drag music files or a whole folder from File Explorer
+        onto the Jukebox window and they become rows in the list, ready to build. A folder comes in sorted
+        by name and gives the playlist its name.</p>
+      
+      </details></div>
+    </article>
+    <article class="feature">
+      <figure>
+        <a href="img/car-tone.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/car-tone.webp" alt="Four tone curves for the Basic, Standard, Premium and Exotic tiers, with the price band each one covers" loading="lazy"></a>
+        
+      </figure>
+      <div class="feature-text">
       <h3>Your music takes the sound of the car</h3>
+      <p>Optional: thin and boxy in a cheap car, close to the recording in an expensive one. With an echo in tunnels and a dip while the starter turns.</p>
+      <details><summary>More about it</summary>
       <p>Roadwave reads the price the game publishes for the configuration you are in and shapes the
         music to match the stereo that car would have: thin and boxy in a cheap one, a factory stereo
         in the middle of the range, and the dearer the car, the closer it stays to the music as it was
@@ -361,42 +451,86 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
         gives no price for plays flat, which is about one car in six. And it is a tone curve on the
         music, not a second set of speakers.</p>
       <figure>
-        <a href="img/car-tone.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/car-tone.webp" alt="Four tone curves for the Basic, Standard, Premium and Exotic tiers, with the price band each one covers" loading="lazy"></a>
-        <figcaption>The four tiers and the price band behind each one.</figcaption>
-      </figure>
-      <figure>
         <a href="img/tunnel-starter.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/tunnel-starter.webp" alt="A car entering a tunnel, marked Echo in tunnels, beside a timeline of the music dipping while the starter turns" loading="lazy"></a>
         <figcaption>The echo in a tunnel, and the dip while the starter turns.</figcaption>
       </figure>
-    </div>
-
-    <div class="feature">
-      <span class="tag">Playlist builder</span>
-      <h3>Roadwave Jukebox</h3>
-      <p>Paste a Spotify or YouTube link, or just type artist and song names, and it builds a playlist
-        folder the mod reads. <b>Your own music folders are searched first</b>: anything you already own
-        is copied, never downloaded. Everything else is matched by running time, because a cover version
-        or a live cut shares a title but not a length.</p>
-      <p><b>Or drop your own music onto it.</b> Drag music files or a whole folder from File Explorer
-        onto the Jukebox window and they become rows in the list, ready to build. A folder comes in sorted
-        by name and gives the playlist its name.</p>
+      </details></div>
+    </article>
+    <article class="feature">
       <figure>
-        <a href="img/folder-playlists.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/folder-playlists.webp" alt="The in-game browser with playlists that come straight from folders on the PC, marked as your folders" loading="lazy"></a>
-        <figcaption>In the game, each folder is a playlist of its own.</figcaption>
+        <a href="img/looks-classic.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/looks-classic.webp" alt="The Classic look on the in-car player: an amber station name, a full-width spectrum analyser and cyan controls, with the radio browser open above" loading="lazy" width="1600" height="791"></a>
+        
       </figure>
+      <div class="feature-text">
+      <h3>Three looks for the in-car player</h3>
+      <p>Glass, Glass + spectrum, or Classic, an early-2000s head unit with an amber title.</p>
+      <details><summary>More about it</summary>
+      <p>Open the gear panel, and the Player row has <b>Style</b>. Glass is the free mod's look,
+        <b>Glass + spectrum</b> adds a spectrum analyser under the artist, and <b>Classic</b> is an
+        early-2000s head unit: amber title, cyan controls and a full-width analyser whose peaks hang for a
+        moment before they fall. All three come in 1-DIN and 2-DIN, chosen per car.</p>
+      <p><b>Corners</b> sets how round the player is, and <b>Bezel</b> the edge around the glass, from Full
+        with the Roadwave name on the chin to None for glass from edge to edge. The spectrum is read from
+        the same sound you hear: your playlists, the radio and This PC.</p>
+      <p style="color:var(--dim)">The looks need Roadwave Link running. Close it and the player goes back
+        to the free look until Link is back, with nothing you chose lost.</p>
+      <figure>
+        <a href="img/looks-glass-1din.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/looks-glass-1din.webp" alt="Glass with spectrum as a slim 1-DIN unit in the dash slot of a pickup, playing an internet station" loading="lazy" width="1600" height="878"></a>
+        <figcaption>Glass + spectrum as a slim 1-DIN unit, in the slot where the car's own radio would sit.</figcaption>
+      </figure>
+      </details></div>
+    </article>
+    <article class="feature">
+      <figure>
+        <a href="img/wheel-this-pc.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/wheel-this-pc.webp" alt="The playlist wheel behind a truck: internet stations and Desktop audio from Spotify on one side of the ring, playlist covers on the other, with This PC playing now in the middle" loading="lazy" width="1600" height="1200"></a>
+        
+      </figure>
+      <div class="feature-text">
+      <h3>Stations and This PC on the playlist wheel</h3>
+      <p>Hold Shift + T, point and let go. Switch between playlists, stations and your PC without stopping the car.</p>
+      <details><summary>More about it</summary>
+      <p>Hold <b>Shift + T</b> on the keyboard, or <b>LB + D-pad left</b> on a pad, and your playlists,
+        your favourite internet stations and This PC sit in a ring round the screen. Point at one with the
+        mouse or the right stick, or step round with the mouse wheel, then let go of the key to switch; a
+        click, Enter or A switches too.</p>
+      <p>With a lot to show it becomes two rings, playlists inside and stations outside: <b>Y</b>, or moving
+        the mouse further out, goes from one to the other. Tap the key instead of holding it and the wheel
+        stays up until you press it again. Time nearly stops while it is up, so you can switch mid-corner.</p>
+      <p style="color:var(--dim)">The wheel itself is in the free mod with your playlists. The stations and
+        This PC on it need Roadwave Link running.</p>
+      
+      </details></div>
+    </article>
+    <article class="feature">
+      <figure>
+        <a href="img/bass-shake.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/bass-shake.webp" alt="The Bass shake row in the Roadwave gear panel, with a Camera slider and a Body slider" loading="lazy" width="806" height="410"></a>
+        
+      </figure>
+      <div class="feature-text">
+      <h3>Feel the bass in the car</h3>
+      <p>The bass you hear shakes your view, the whole car, or both. Two sliders set how much.</p>
+      <details><summary>More about it</summary>
+      <p><b>Camera</b> shakes your view in the driver's seat, <b>Body</b> makes the whole car buzz so you
+        see it from outside too. It follows the bass you actually hear: louder music, more Bass and a closed
+        cabin shake more, and an open door lets the pressure out. Both sliders start at off.</p>
+      
+      </details></div>
+    </article>
     </div>
-    <p style="color:var(--dim);border-top:1px solid var(--line);padding-top:26px;margin-top:8px">
-      There are two full videos on YouTube. <a href="https://youtu.be/TZyBL1TicGg">Roadwave Advanced</a>
-      shows This PC, the internet radio and the playlist builder in use, and
-      <a href="https://youtu.be/Gq7ThjGJFIU">Roadwave</a> walks through the free mod.</p>
   </div>
 </section>
 
-<section>
+<section id="before">
   <div class="wrap">
-    <h2>Two things to know before you buy</h2>
+    <h2>Before you buy</h2>
+    <div class="cards two">
+      <div class="card"><h3>Windows and the free mod</h3><p>Advanced needs Windows 10 (1809) or newer and the <a href="https://www.beamng.com/resources/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.39115/">free Roadwave mod</a>.</p></div>
+      <div class="card"><h3>Two small programs</h3><p>One installer sets up both. <b>Roadwave Link</b> brings your PC's sound and the radio into the game. <b>Roadwave Jukebox</b> builds playlists.</p></div>
+    </div>
     <div class="note">
-      <h3>Desktop audio needs a second audio output. The rest does not</h3>
+      <h3>This PC works best with two audio outputs</h3>
+      <p>For example speakers and a headset. With only one, the music comes out of your speakers as well as the car. Internet radio, Jukebox and the free mod are not affected.</p>
+      <details><summary>Why it needs a second output</summary>
       <p>To give the car the sound to itself, <b>This PC</b> moves the program you are listening to onto
         another output on your machine and silences that one while it plays, then puts both back when you
         stop. That needs somewhere to move it to. <b>If your PC has only one output</b>, a laptop with
@@ -405,95 +539,114 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
         This is how Windows works, not something the mod can fix.</p>
       <p style="margin-top:14px"><b>It affects that one feature and nothing else.</b> Internet radio, the
         Jukebox playlist builder and the whole free mod work exactly the same on a PC with a single output.</p>
+</details>
     </div>
-    <div class="note" id="defender" style="margin-top:18px">
-      <h3>Windows Defender can flag a new version in its first days</h3>
-      <p>The installer is not code-signed, and Defender is wary of any new unsigned program until Microsoft
-        has reviewed it. <b>Every version is sent to Microsoft on release day</b>, and so far their analysts
-        have found nothing in any of them. If Windows blocks it:</p>
-      <ol style="color:var(--dim);margin:10px 0 0 20px">
-        <li>Open <b>Windows Security &gt; Virus &amp; threat protection &gt; Protection history</b>.</li>
-        <li>Pick the Roadwave entry and choose <b>Allow on device</b>.</li>
-        <li>Run the installer again.</li>
-      </ol>
-      <p style="margin-top:14px"><b>Check your download</b> in PowerShell:
-        <code>Get-FileHash RoadwaveJukebox-Setup-1.8.4.exe</code>. It should print
-        <code style="word-break:break-all">73974B2806C6E73D5F0C0F4F6108CD0DB0D8B9D1BC7DB481EA8D465726AF695F</code>
-        (version 1.8.4). If it does not match, or the install still gets stuck, email
-        <a href="mailto:garagegraphicsdesigns@gmail.com">garagegraphicsdesigns@gmail.com</a>.</p>
-    </div>
+    <p class="after">Windows Defender flagged the installer? <a href="#defender">Here is what to do</a>.</p>
   </div>
 </section>
 
-<section>
+<section class="buy-final" id="buy">
   <div class="wrap">
-    <h2>What the free BeamNG.drive mod already does</h2>
-    <p class="sub">Advanced sits on top of this. None of it is behind a payment, and none of it ever will be.</p>
-    <figure style="margin:0 0 26px">
-      <a href="img/player-2din.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/player-2din.webp" alt="The redesigned Roadwave in-car player on the dash: dark glass in a rounded body, a cover, the track, the time and the controls, with the collapsed browser bar at the top of the screen" loading="lazy" width="1600" height="809"></a>
-      <figcaption style="color:#75808e;font-size:13.5px;margin-top:9px">The in-car player, redesigned in 1.8: dark glass in a rounded body, with a reflection that slides as your head moves. It is a screen in the cabin, not an overlay, and it sits where you put it in every car.</figcaption>
+    <h2>Get Roadwave <span class="gold">Advanced</span></h2>
+    <p class="price"><b>From $6</b> · one-time purchase · no licence key · no DRM</p>
+    <div class="cta-row">
+      <a class="btn" href="buy.html">Buy on Ko-fi, from $6</a>
+      <a class="btn alt" href="buy-patreon.html">Buy on Patreon</a>
+    </div>
+    <p class="price">The same file on either store. Pay more if you want to; nothing changes if you do not.</p>
+    <details class="mid"><summary>Prices and the monthly Patreon tier</summary>
+      <p>Prices are in US dollars, and Patreon converts to your own currency at checkout, so the figure there may read a little differently.</p>
+      <p>The monthly tier on Patreon is for anyone who wants to back the work as it continues. <b>It does not include Advanced</b>. That is the one-time purchase above, on either store.</p></details>
+  </div>
+</section>
+
+<section id="free">
+  <div class="wrap">
+    <h2>The free Roadwave mod</h2>
+    <div class="split">
+      <figure class="vid-box">
+      <a class="vid" href="https://youtu.be/Gq7ThjGJFIU" data-yt="Gq7ThjGJFIU" data-title="The free mod, start to finish" aria-label="Play video: The free mod, start to finish, 8:49">
+        <img src="img/video-free.webp" alt="The free mod, start to finish" width="960" height="540"><span class="play" aria-hidden="true"></span><span class="len">8:49</span></a>
+      <figcaption>The free mod, start to finish. <a href="https://youtu.be/Gq7ThjGJFIU" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
-    <figure style="margin:0 0 26px">
-      <a href="img/player-1din.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/player-1din.webp" alt="A slim 1-DIN Roadwave player in the dash slot of a pickup, with the gear panel open and the Format button's tooltip showing" loading="lazy" width="1600" height="756"></a>
-      <figcaption style="color:#75808e;font-size:13.5px;margin-top:9px">Or a slim 1-DIN unit, for cars where a tall screen covers too much of the road. Each car remembers its own.</figcaption>
-    </figure>
-    <figure style="margin:0 0 26px">
-      <a href="img/spatial-card.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/spatial-card.webp" alt="The music stays in the car: full volume at 2 metres, 33% at 6 metres, 10% at 20 metres and 3% at 60 metres as you walk away" loading="lazy"></a>
-    </figure>
-    <figure style="margin:0 0 30px">
-      <a href="img/gear-panel-rows.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/gear-panel-rows.webp" alt="The Roadwave bar with the gear panel open: Play, Outside, Sound, Display and Player rows, and the Muffle: Heavy tooltip" loading="lazy" width="1158" height="365"></a>
-      <figcaption style="color:#75808e;font-size:13.5px;margin-top:9px">Collapsed, the browser is one small bar. Every setting lives behind the gear, one row per subject.</figcaption>
-    </figure>
+      <div>
+        <p>Your own music on a screen inside the car. The sound comes from the car, fades as you walk away and gets out when a door opens.</p>
+        <p><b>72,000+ downloads</b> on the BeamNG repository.</p>
+        <p><a class="btn" href="https://www.beamng.com/resources/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.39115/">Get the free mod</a></p>
+      </div>
+    </div>
     <div class="cards">
-      <div class="card"><h3>A screen in the cabin</h3><p>Drag it where you want it, scroll to resize, pick 1-DIN or 2-DIN. Every car remembers its own placement, modded cars included.</p></div>
       <div class="card"><h3>3D positional audio</h3><p>The music comes from the car and fades and dulls as you walk away from it. One button turns it flat if you would rather.</p></div>
-      <div class="card"><h3>An open car sounds open</h3><p>Open a door, put the top down, ride an ATV or a motorcycle, or break the windows in a crash, and the music gets out.</p></div>
-      <div class="card"><h3>Outside volume and muffle</h3><p>Sliders for how loud the music is with the camera outside and how muffled it sounds. Open a door and it gets out towards full volume. The cabin stays as it is.</p></div>
+      <div class="card"><h3>A screen in the cabin</h3><p>Drag it where you want it, scroll to resize, pick 1-DIN or 2-DIN. Every car remembers its own placement, modded cars included.</p></div>
       <div class="card"><h3>Your own files</h3><p>mp3, ogg, wav, flac. One folder is one playlist, and Cyrillic names show as they are. Nothing is bundled and nothing phones anywhere.</p></div>
-      <div class="card"><h3>The music keeps going</h3><p>When a playlist ends with Repeat off, the next one starts, and after the last it goes back to the first.</p></div>
       <div class="card"><h3>A playlist wheel</h3><p>Hold Shift + T, or LB and D-pad left on a pad, and your playlists sit in a ring. Point at one and let go. Time nearly stops while it is up, so you can pick one mid-corner. Square covers if you prefer them whole.</p></div>
-      <div class="card"><h3>Eleven bindable controls</h3><p>Keyboard and gamepad, so you can change track without letting go of the wheel. Shift + J hides the browser for driving on the in-car player alone.</p></div>
       <div class="card"><h3>Parking sensor</h3><p>Reverse toward a wall and the car beeps from 1.5 m, faster as it gets nearer. Newer cars only by default, so a 1970s muscle car stays quiet.</p></div>
+      <div class="card"><h3>An open car sounds open</h3><p>Open a door, put the top down, ride an ATV or a motorcycle, or break the windows in a crash, and the music gets out.</p></div>
+    </div>
+    <details class="more"><summary>Everything else in the free mod</summary>
+    <div class="cards">
+      <div class="card"><h3>Outside volume and muffle</h3><p>Sliders for how loud the music is with the camera outside and how muffled it sounds. Open a door and it gets out towards full volume. The cabin stays as it is.</p></div>
+      <div class="card"><h3>The music keeps going</h3><p>When a playlist ends with Repeat off, the next one starts, and after the last it goes back to the first.</p></div>
+      <div class="card"><h3>Eleven bindable controls</h3><p>Keyboard and gamepad, so you can change track without letting go of the wheel. Shift + J hides the browser for driving on the in-car player alone.</p></div>
       <div class="card"><h3>The radio breaks with the car</h3><p>After a hard crash it cuts out, in a wreck it goes dead until you repair the car, and a message says why. One switch turns it off.</p></div>
       <div class="card"><h3>On BeamMP servers</h3><p>When a server carries Roadwave, you get it on joining. Your playlists play from your own folder, and only you hear them.</p></div>
       <div class="card"><h3>Louder with speed</h3><p>Optional: the music comes up over the engine and wind noise as the car goes faster. Off until you switch it on.</p></div>
       <div class="card"><h3>Balance</h3><p>A slider in the gear panel; double-click it to centre. It turns the far side down rather than moving the sound across, the way a car's head unit does, and it is saved.</p></div>
       <div class="card"><h3>The cabin sounds centred</h3><p>Inside the car the music comes from the middle rather than leaning towards the passenger side. Outside the car, the sound is unchanged.</p></div>
     </div>
+    <div class="shots">
+      <figure>
+      <a href="img/player-2din.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/player-2din.webp" alt="The redesigned Roadwave in-car player on the dash: dark glass in a rounded body, a cover, the track, the time and the controls, with the collapsed browser bar at the top of the screen" loading="lazy" width="1600" height="809"></a>
+      <figcaption>The in-car player, redesigned in 1.8: dark glass in a rounded body, with a reflection that slides as your head moves. It is a screen in the cabin, not an overlay, and it sits where you put it in every car.</figcaption>
+    </figure><figure>
+      <a href="img/player-1din.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/player-1din.webp" alt="A slim 1-DIN Roadwave player in the dash slot of a pickup, with the gear panel open and the Format button's tooltip showing" loading="lazy" width="1600" height="756"></a>
+      <figcaption>Or a slim 1-DIN unit, for cars where a tall screen covers too much of the road. Each car remembers its own.</figcaption>
+    </figure><figure>
+      <a href="img/spatial-card.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/spatial-card.webp" alt="The music stays in the car: full volume at 2 metres, 33% at 6 metres, 10% at 20 metres and 3% at 60 metres as you walk away" loading="lazy"></a>
+    </figure><figure>
+      <a href="img/gear-panel-rows.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/gear-panel-rows.webp" alt="The Roadwave bar with the gear panel open: Play, Outside, Sound, Display and Player rows, and the Muffle: Heavy tooltip" loading="lazy" width="1158" height="365"></a>
+      <figcaption>Collapsed, the browser is one small bar. Every setting lives behind the gear, one row per subject.</figcaption>
+    </figure>
+    </div></details>
   </div>
 </section>
 
 <section id="setup">
   <div class="wrap">
-    <h2>Set up the free mod in a minute</h2>
-    <p class="sub">No music ships with Roadwave: you add your own files. No path to type and no restart. There is also an <a href="https://youtu.be/Gj_X32uX1UY">90-second setup video</a>.</p>
-    <div class="cards">
-      <div class="card"><h3>1. Install</h3><p><a href="https://www.beamng.com/resources/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.39115/">Get Roadwave from the BeamNG repository</a>, or search for Roadwave in the game's mod manager.</p></div>
-      <div class="card"><h3>2. Add the apps</h3><p>Pause menu, HUD Apps: add Roadwave Player and Roadwave Browser, filed under Dashboard and General.</p></div>
-      <div class="card"><h3>3. Open music folder</h3><p>Press it in the Roadwave Browser. The mod makes the folder and Explorer opens in it.</p></div>
-      <div class="card"><h3>4. One folder per playlist</h3><p>Make a folder, name it after the playlist and copy your mp3, ogg, wav or flac files in.</p></div>
-      <div class="card"><h3>5. Rescan</h3><p>Press Rescan in the browser. The playlist appears and plays, with the game still running.</p></div>
+    <h2>Setup</h2>
+    <div class="split top">
+      <div>
+        <h3>The free mod, in a minute</h3>
+        <p>No music ships with Roadwave: you add your own files. No restart needed.</p>
+        <ol class="steps">
+        <li><b>Install.</b> <a href="https://www.beamng.com/resources/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.39115/">Get Roadwave from the BeamNG repository</a>, or search for Roadwave in the game's mod manager.</li>
+        <li><b>Add the apps.</b> Pause menu, HUD Apps: add Roadwave Player and Roadwave Browser, filed under Dashboard and General.</li>
+        <li><b>Open music folder.</b> Press it in the Roadwave Browser. The mod makes the folder and Explorer opens in it.</li>
+        <li><b>One folder per playlist.</b> Make a folder, name it after the playlist and copy your mp3, ogg, wav or flac files in.</li>
+        <li><b>Rescan.</b> Press Rescan in the browser. The playlist appears and plays, with the game still running.</li>
+      </ol>
+      </div>
+      <figure class="vid-box">
+      <a class="vid" href="https://youtu.be/Gj_X32uX1UY" data-yt="Gj_X32uX1UY" data-title="How to install and add your music" aria-label="Play video: How to install and add your music, 1:32">
+        <img src="img/video-install.webp" alt="How to install and add your music" width="960" height="540"><span class="play" aria-hidden="true"></span><span class="len">1:32</span></a>
+      <figcaption>How to install and add your music. <a href="https://youtu.be/Gj_X32uX1UY" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+    </figure>
     </div>
-  </div>
-</section>
-
-<section id="this-pc">
-  <div class="wrap">
-    <h2>Set up This PC (Roadwave Advanced)</h2>
-    <p class="sub">Play Spotify, a browser tab or any music player on your PC through the car. The order does not matter: pick the program first or press play first, and the car picks it up as soon as it plays.</p>
-    <div class="cards">
-      <div class="card"><h3>1. Install Roadwave Advanced</h3><p>Run the installer. Roadwave Link starts right after it and, unless you untick it, every time Windows starts, so it is already running when you open the game. Keep the free mod up to date too.</p></div>
-      <div class="card"><h3>2. Open the Radio tab</h3><p>Start BeamNG.drive and open the Roadwave Browser: with Link running it has a Radio tab. No Radio tab? Start Roadwave Link from the Windows Start menu and press Reconnect.</p></div>
-      <div class="card"><h3>3. Press This PC</h3><p>It lists the music programs that are open: Spotify, Chrome, Edge, Firefox, Brave, Opera, VLC, foobar2000, AIMP, MusicBee, iTunes and Deezer. Opened one just now? Press Rescan.</p></div>
-      <div class="card"><h3>4. Pick it and press play</h3><p>Pick the program, then press play in it. Until it plays the browser says Waiting for sound, and the car takes over the moment the music starts.</p></div>
-      <div class="card"><h3>5. Drive</h3><p>The car's next, previous and play buttons move the program too. From now on This PC is on the playlist wheel, Shift + T, and it plays the program you picked last.</p></div>
-    </div>
-    <div class="note" style="margin-top:26px">
-      <h3>If something is off, the Radio tab says what. In short:</h3>
+    <div class="setup-pc" id="this-pc">
+      <h3>This PC, in Roadwave <span class="gold">Advanced</span></h3>
+      <p>Play Spotify, a browser tab or your music player through the car.</p>
+      <ol class="steps">
+        <li><b>Install Roadwave Advanced.</b> Run the installer. Roadwave Link starts right after it and, unless you untick it, every time Windows starts, so it is already running when you open the game. Keep the free mod up to date too.</li>
+        <li><b>Open the Radio tab.</b> Start BeamNG.drive and open the Roadwave Browser: with Link running it has a Radio tab. No Radio tab? Start Roadwave Link from the Windows Start menu and press Reconnect.</li>
+        <li><b>Press This PC.</b> It lists the music programs that are open: Spotify, Chrome, Edge, Firefox, Brave, Opera, VLC, foobar2000, AIMP, MusicBee, iTunes and Deezer. Opened one just now? Press Rescan.</li>
+        <li><b>Pick it and press play.</b> Pick the program, then press play in it. Until it plays the browser says Waiting for sound, and the car takes over the moment the music starts.</li>
+        <li><b>Drive.</b> The car's next, previous and play buttons move the program too. From now on This PC is on the playlist wheel, Shift + T, and it plays the program you picked last.</li>
+      </ol>
+      <details><summary>No sound, too quiet, or music from your speakers too?</summary>
       <p><b>The music comes from your speakers as well as the car.</b> The program plays to the same output
         as the game. Press <b>Windows mixer</b> in the Radio tab and send the program to any other output,
         a headset or a second screen's speakers, and Roadwave silences that one while it plays and puts it
-        back when you stop. With only one output this cannot be avoided; see the note above.</p>
+        back when you stop. With only one output this cannot be avoided; see <a href="#before">Before you buy</a>.</p>
       <p style="margin-top:12px"><b>It is quiet.</b> The program's own volume in Windows comes first, and the
         car cannot make up for it. Turn it up with <b>Windows mixer</b>.</p>
       <p style="margin-top:12px"><b>Still no sound from this program.</b> It is keeping its output to
@@ -503,49 +656,23 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
         controls. Change the track in the program itself.</p>
       <p style="margin-top:12px">Anything else, tell me in <a href="#feedback">the feedback box</a>: which
         program, and what the Radio tab says.</p>
+</details>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>What people ask for tends to ship</h2>
-    <p class="sub">Roadwave has a discussion thread on the BeamNG forum, and it is not decoration.
-      A good part of what is in Roadwave right now is there because somebody asked:</p>
-    <ul class="clean">
-      <li><b>abrarsl</b> wanted the music to stop with the ignition. That went in as an option in <b>1.2</b>, off by default, because a car that goes silent for a reason you cannot see gets reported as broken.</li>
-      <li><b>zaqios</b> and <b>PotatoCubes</b> both asked for bass. <b>1.3</b> added a lowshelf with four steps, saved with the rest of your settings.</li>
-      <li><b>redstartitan</b> pointed out that the collapsed bar took more room than the old one did. They were right, and in <b>1.6</b> the collapsed browser is one small bar, with the settings behind a gear.</li>
-      <li><b>idk_2401</b> noticed the music leaning to the right. <b>1.5</b> puts the cabin sound in the middle, and their idea of a balance control is in 1.5 too.</li>
-      <li><b>Josh94</b> asked for a luxury car to have a better stereo than an economy one. That became <b>Car tone</b> in Roadwave Advanced.</li>
-      <li><b>Slammer</b> asked for an open car to sound open and for broken windows to let the music out. Both are in <b>1.6</b>.</li>
-      <li><b>abrarsl</b> asked twice, and <b>bloodytide_cat</b> once, for an open door to let the music out. In <b>1.8</b> it does, a little more for every door you open.</li>
-      <li><b>abrarsl</b> plays in first person and wanted the radio quiet from the street. <b>1.8</b> added outside volume and a choice of how muffled it sounds.</li>
-      <li><b>idk_2401</b> reported Cyrillic track names showing as question marks. In <b>1.8</b> they show on the player as they are.</li>
-      <li><b>Nathan101</b> wanted album covers whole on the playlist wheel, not cut round. <b>2.1.1</b> added Square covers.</li>
-    </ul>
-    <p style="margin-top:26px">So if something is broken, missing, or just annoying, say so. Bug reports and
-      ideas are equally welcome, and a rough description beats no report at all. Both programs write a log to
-      <code>%LOCALAPPDATA%\Roadwave\</code>, and that plus what you were doing usually makes it fixable in
-      one reply.</p>
-    <p><b><a href="#feedback">The feedback box</a> is the main way to reach me</b> for bugs, ideas and questions: it comes straight to me.
-      If it ever does not work, or you need to attach a log, email
-      <a href="mailto:garagegraphicsdesigns@gmail.com">garagegraphicsdesigns@gmail.com</a>. Ideas are also welcome in <a href="https://www.beamng.com/threads/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.111461/">the discussion thread</a>,
-      where other players can add to them.</p>
   </div>
 </section>
 
 <section id="feedback" class="fb-sec">
   <div class="wrap">
     <h2>Send feedback</h2>
-    <p class="sub">The main way to reach me: a bug, an idea, a question, or how the bass shake feels in your car. It comes straight to me, and I read every one. If the box ever fails, email <a href="mailto:garagegraphicsdesigns@gmail.com">garagegraphicsdesigns@gmail.com</a>.</p>
-    <form class="fb" id="feedback-form">
+    <p class="sub">A bug, an idea or a question. It comes straight to me, and I read every one.</p>
+    <div class="split top">
+      <form class="fb" id="feedback-form" method="post" action="https://api.web3forms.com/submit">
       <input type="hidden" name="access_key" value="5434e939-8836-4804-ac2d-388ecd6424d8">
       <input type="hidden" name="from_name" value="Roadwave site">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>What is it about
         <select name="topic">
-          <option>Bug</option><option>Idea</option><option>Bass shake (beta)</option><option>Other</option>
+          <option>Bug</option><option>Idea</option><option>Question</option><option>Bass shake</option><option>Other</option>
         </select></label>
       <label>Car and map, if it matters
         <input name="car" maxlength="200" placeholder="for example ETK 800-Series on West Coast USA"></label>
@@ -554,31 +681,51 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
       <label>Your email, if you want an answer
         <input name="email" type="email" maxlength="200" placeholder="optional"></label>
       <div><button class="btn" type="submit">Send</button></div>
-      <p class="fb-done" id="feedback-done" hidden>Thank you, it reached me. If you left an email, I will answer there.</p>
+      <p class="fb-done" id="feedback-done" role="status" hidden>Thank you, it reached me. If you left an email, I will answer there.</p>
     </form>
+      <div>
+        <h3>Asked for, and now in Roadwave</h3>
+        <ul class="clean">
+      <li><b>Josh94</b> asked for a luxury car to have a better stereo than an economy one. That became <b>Car tone</b> in Roadwave Advanced.</li><li><b>abrarsl</b> asked twice, and <b>bloodytide_cat</b> once, for an open door to let the music out. In <b>1.8</b> it does, a little more for every door you open.</li><li><b>Nathan101</b> wanted album covers whole on the playlist wheel, not cut round. <b>2.1.1</b> added Square covers.</li>
+        </ul>
+        <details><summary>More that came from players</summary><ul class="clean">
+      <li><b>abrarsl</b> wanted the music to stop with the ignition. That went in as an option in <b>1.2</b>, off by default, because a car that goes silent for a reason you cannot see gets reported as broken.</li><li><b>zaqios</b> and <b>PotatoCubes</b> both asked for bass. <b>1.3</b> added a lowshelf with four steps, saved with the rest of your settings.</li><li><b>redstartitan</b> pointed out that the collapsed bar took more room than the old one did. They were right, and in <b>1.6</b> the collapsed browser is one small bar, with the settings behind a gear.</li><li><b>idk_2401</b> noticed the music leaning to the right. <b>1.5</b> puts the cabin sound in the middle, and their idea of a balance control is in 1.5 too.</li><li><b>Slammer</b> asked for an open car to sound open and for broken windows to let the music out. Both are in <b>1.6</b>.</li><li><b>abrarsl</b> plays in first person and wanted the radio quiet from the street. <b>1.8</b> added outside volume and a choice of how muffled it sounds.</li><li><b>idk_2401</b> reported Cyrillic track names showing as question marks. In <b>1.8</b> they show on the player as they are.</li></ul></details>
+        <p class="after">To attach a log, or if the box fails, email <a href="mailto:garagegraphicsdesigns@gmail.com">garagegraphicsdesigns@gmail.com</a>. The logs are in <code>%LOCALAPPDATA%\Roadwave\</code>. Ideas are also welcome in <a href="https://www.beamng.com/threads/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.111461/">the discussion thread</a>.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
+<section id="faq">
   <div class="wrap">
-    <h2>What it is not</h2>
-    <ul class="clean">
+    <h2>Questions</h2>
+    <details><summary>Do I need this to use Roadwave?</summary>
+      <p>No. The free mod is a complete music player for BeamNG.drive on its own. The <a href="#compare">comparison table</a> shows what Advanced adds.</p></details>
+    <details id="defender"><summary>Windows Defender flagged the installer. Is it safe?</summary>
+      <p>Defender can flag a new version in its first days.</p>
+      <p>The installer is not code-signed, and Defender is wary of any new unsigned program until Microsoft
+        has reviewed it. <b>Every version is sent to Microsoft on release day</b>, and so far their analysts
+        have found nothing in any of them.</p>
+      <p><b>Check your download</b> in PowerShell:
+        <code>Get-FileHash RoadwaveJukebox-Setup-1.8.4.exe</code>. It should print
+        <code style="word-break:break-all">73974B2806C6E73D5F0C0F4F6108CD0DB0D8B9D1BC7DB481EA8D465726AF695F</code>
+        (version 1.8.4). If it does not match, or the install still gets stuck, email
+        <a href="mailto:garagegraphicsdesigns@gmail.com">garagegraphicsdesigns@gmail.com</a>.</p>
+      <p>If the number matches and Windows blocks it:</p>
+      <ol style="color:var(--dim);margin:10px 0 0 20px">
+        <li>Open <b>Windows Security &gt; Virus &amp; threat protection &gt; Protection history</b>.</li>
+        <li>Pick the Roadwave entry and choose <b>Allow on device</b>.</li>
+        <li>Run the installer again.</li>
+      </ol>
+      </details>
+    <details><summary>What does it not do?</summary>
+      <ul class="clean">
       <li><b>No music included.</b> You bring your own files, or your own streaming accounts.</li>
       <li><b>No DRM.</b> No licence key, no activation, no phone-home check. What arrives is an installer.</li>
       <li><b>It does not download music for you.</b> Roadwave Jukebox reads a track list and finds the songs; what you do with them is yours, and you are responsible for having the right to it.</li>
       <li><b>Nothing is recorded.</b> Radio and your PC's own sound both pass straight through to the game as they play. No stream is stored, nothing is rebroadcast, and no station's ads are skipped or added.</li>
       <li><b>Spotify gives names only.</b> Reading a Spotify playlist gets names, artists and lengths: never audio, never cover art, from Spotify itself.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Questions</h2>
-    <details><summary>Do I need this to use Roadwave?</summary>
-      <p>No. The free mod is a complete music player for BeamNG.drive on its own and always will be. Advanced adds desktop audio, internet radio, Car tone, the player looks and the playlist builder on top of it.</p></details>
-    <details><summary>Windows Defender flagged the installer. Is it safe?</summary>
-      <p>A new version can be flagged in its first days. The installer is not code-signed, and Defender's automatic detection is wary of any new unsigned program until Microsoft has reviewed it. Every version is sent to Microsoft on release day, and so far their analysts have found nothing in any of them. If Windows blocks it, open <b>Windows Security &gt; Virus &amp; threat protection &gt; Protection history</b>, pick the Roadwave entry, choose <b>Allow on device</b> and run the installer again. To check your download, run <code>Get-FileHash</code> on the installer in PowerShell and compare it with the SHA256 in <a href="#defender">Windows Defender can flag a new version</a> above. If it does not match, or the install still gets stuck, email <a href="mailto:garagegraphicsdesigns@gmail.com">garagegraphicsdesigns@gmail.com</a>.</p></details>
+    </ul></details>
     <details><summary>How do I set up This PC?</summary>
       <p>With Roadwave Link running, open the Radio tab in the Roadwave Browser, press This PC, pick your program and press play in it. The car picks it up as soon as it plays. The five steps, and what to do when the music also comes from your speakers or stays silent, are in <a href="#this-pc">Set up This PC</a>.</p></details>
     <details><summary>Which programs can it play through the car?</summary>
@@ -599,54 +746,56 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
       <p>If Advanced does not do what this page says and it cannot be fixed together, message within 14 days of buying for a refund through Ko-fi's or Patreon's own request flow. After that there is still help, just without the refund guarantee.</p></details>
   </div>
 </section>
+</main>
 
-<section class="buy-final">
+<footer>
   <div class="wrap">
-    <h2>Roadwave Advanced for BeamNG.drive</h2>
-    <p class="price"><b>From $6</b> · a one-time purchase · no licence key · no DRM</p>
-    <div class="cta-row">
-      <a class="btn" href="buy.html">Buy on Ko-fi, from $6</a>
-      <a class="btn alt" href="buy-patreon.html">Buy on Patreon</a>
-    </div>
-    <p class="price">Windows Defender flagged the installer? <a href="#defender">Here is what to do</a>.</p>
-    <p class="price" style="margin-top:20px;max-width:560px;margin-left:auto;margin-right:auto">
-      Pay more than $6 if you want to; nothing changes if you do not. Prices are in US dollars, and Patreon
-      converts to your own currency at checkout, so the figure there may read a little differently. Same file
-      on either store.</p>
-    <p class="price" style="max-width:560px;margin-left:auto;margin-right:auto">
-      There is also a monthly supporter tier on Patreon, for anyone who wants to back the work as it
-      continues. <b>It is not how you get Advanced</b>. That is the one-time purchase above, on either store.</p>
-  </div>
-</section>
-
-<!-- Class names here avoid the word "social" on purpose. AdGuard's and uBlock's
-     social-widget filters hide .social-btn and .social-row by name, and on
-     20.9.2026 that left this section as an empty gap in Sami's own browser.
-     Renaming them to .follow-row / .follow-link brought the links back. -->
-<section class="follow">
-  <div class="wrap">
-    <p class="eyebrow">Follow the build</p>
-    <h2>See new features before they ship</h2>
-    <p class="sub">Short clips of what is being built, and what the next version adds.</p>
+    <div class="end-buy"><p><b>Roadwave <span class="gold">Advanced</span></b><br>One-time purchase, no subscription.</p>
+      <a class="btn" href="buy.html">Get Advanced, from $6</a></div>
+    <!-- .follow-*: never "social" in a class name, AdGuard and uBlock hide those (20.9.2026). -->
     <div class="follow-row">
       <a class="follow-link" href="https://www.youtube.com/channel/UCioMFDFWZ5VHG5Fp21DH1xw" aria-label="Roadwave on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
       <a class="follow-link" href="https://www.tiktok.com/@villahousumods" aria-label="Roadwave on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span></a>
     </div>
-  </div>
-</section>
-
-<a class="fb-float" href="#feedback">Feedback</a>
-
-<footer>
-  <div class="wrap">
-    <p class="contact">Questions, bugs or ideas: <a href="#feedback">the feedback box</a> or <a href="mailto:garagegraphicsdesigns@gmail.com">garagegraphicsdesigns@gmail.com</a></p>
-    <p>Made by Villahousu. <a href="https://www.beamng.com/resources/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.39115/">The free mod</a> ·
-       <a href="https://www.beamng.com/threads/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.111461/">Discussion thread</a></p>
+    <p>Made by Villahousu. <a href="https://www.beamng.com/resources/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.39115/">The free mod</a> · <a href="https://www.beamng.com/threads/roadwave-%E2%80%94-in-car-music-player-with-3d-audio.111461/">Discussion thread</a> · <a href="mailto:garagegraphicsdesigns@gmail.com">garagegraphicsdesigns@gmail.com</a></p>
     <p>There is no DRM or licence lock on any of this. If someone wants it, please send them here rather than the file. That is what keeps it sustainable enough to keep building.</p>
     <p>Not affiliated with or endorsed by BeamNG GmbH.</p>
   </div>
 </footer>
 
+<a class="fb-float" href="#feedback">Feedback</a>
+
+<script>
+// Videos: the YouTube player loads only when its preview is clicked. Without JS, or
+// with ctrl/middle click, the preview is a plain link to YouTube.
+document.querySelectorAll('a.vid').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+    f.title = a.dataset.title;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    a.replaceWith(f);
+    f.focus();
+  });
+});
+// A link to a closed <details>, such as #defender, opens it.
+(function () {
+  function open() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); }
+  }
+  addEventListener('hashchange', open);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && a.hash === location.hash) open();
+  });
+  open();
+})();
+</script>
 <script>
 // Feedback box: Web3Forms mails it to the support address; the subject carries the topic.
 (function () {
@@ -658,6 +807,7 @@ a:focus-visible,summary:focus-visible,figure a:focus-visible{outline:2px solid v
     d.append('subject', 'Roadwave feedback: ' + d.get('topic'));
     var b = f.querySelector('button');
     b.disabled = true;
+    document.getElementById('feedback-done').hidden = true;
     fetch('https://api.web3forms.com/submit', { method: 'POST', body: d })
       .then(function (r) { return r.json(); })
       .then(function (j) {
